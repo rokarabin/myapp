@@ -1,0 +1,21 @@
+const mongoose=require('mongoose')
+
+const orderSchema= mongoose.Schema({
+
+    id:string,
+    orderItems:orderItem,
+    shippingAddress1:string,
+    shippingAddress2:string,
+    city:string,
+    zip:string,
+    country:string,
+    phone:string,
+    status:string,
+    totalPrice:number,
+   user:User,
+   dateOrdered:Date
+});
+
+module.exports=mongoose.model('Order',orderSchema)
+
+
