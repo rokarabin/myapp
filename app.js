@@ -4,11 +4,18 @@ const express = require("express");
 const app = express();
 const morgan = require("morgan");
 const mongoose = require("mongoose");
+const cors = require("cors");
 
 const api = process.env.API_URL || "/api/v1";
 const port = process.env.PORT || 3000;
 
+//for http requests
+app.use(cors());
+
 const productRouter = require("./routers/products");
+const orderRouter = require("./routers/order");
+const categoryRouter = require("./routers/category");
+const userRouter = require("./routers/user");
 
 // middleware
 app.use(express.json());
@@ -16,6 +23,9 @@ app.use(morgan("tiny"));
 
 // routers
 app.use(`${api}/products`, productRouter);
+app.use(`${api}/orders`, orderRouter);
+app.use(`${api}/categories`, categoryRouter);
+app.use(`${api}/user`, userRouter);
 
 mongoose
   .connect(process.env.CONNECTION_STRING, {

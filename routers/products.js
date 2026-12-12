@@ -10,11 +10,10 @@ router.get("/", async (req, res) => {
     return res.status(500).json({ error: err.message, success: false });
   }
 });
-
+``
 router.post("/", async (req, res) => {
   try {
     const product = new Product({
-      id: req.body.id,
       name: req.body.name,
       price: req.body.price,
       description: req.body.description,
