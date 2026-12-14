@@ -5,6 +5,8 @@ const app = express();
 const morgan = require("morgan");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const authJwt = require("./helpers/jwt");
+const errorHandler = require("./helpers/error_handler");
 
 const api = process.env.API_URL || "/api/v1";
 const port = process.env.PORT || 3000;
@@ -20,6 +22,7 @@ const userRouter = require("./routers/user");
 // middleware
 app.use(express.json());
 app.use(morgan("tiny"));
+app.use(authJwt());
 
 // routers
 app.use(`${api}/products`, productRouter);
@@ -27,6 +30,8 @@ app.use(`${api}/orders`, orderRouter);
 app.use(`${api}/categories`, categoryRouter);
 app.use(`${api}/user`, userRouter);
 
+//error handler goes after the routers
+app.use(errorHandler);
 mongoose
   .connect(process.env.CONNECTION_STRING, {
     dbName: "eshop-database",
