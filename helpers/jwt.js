@@ -6,6 +6,7 @@ function authJwt() {
   return expressjwt({
     secret,
     algorithms: ["HS256"],
+    isRevoked: isRevoked,
   }).unless({
     path: [
       {
@@ -20,6 +21,13 @@ function authJwt() {
       "/api/v1/user/register",
     ],
   });
+}
+
+async function isRevoked(req, token) {
+  if (!token?.payload?.isAdmin) {
+    return true;
+  }
+  return false;
 }
 
 module.exports = authJwt;

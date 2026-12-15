@@ -52,7 +52,7 @@ router.post("/login", async (req, res) => {
     const token = jwt.sign(
       {
         userId: user.id,
-        isAdmin: user.isAdmin
+        isAdmin: user.isAdmin,
       },
       secret,
       { expiresIn: "1d" },
@@ -81,6 +81,34 @@ router.post("/register", async (req, res) => {
     res.status(500).json({ success: false });
   }
   return res.status(201).send(createdUser);
+});
+
+router.get("/get/count", async (req, res) => {
+  const userCount = await User.countDocuments();
+  if (!userCount) {
+    return res
+      .status(400)
+      .json({ error: "The user count is invalid", success: false });
+  }
+  return res.status(200).send({ usercount: userCount });
+});
+
+router.delete("/:id", async (req, res) => {
+  await User.findByIdAndDelete(req.params.id)
+    .then((user) => {
+      if (user) {
+        return res
+          .status(200)
+          .json({ success: true, message: "the user is deleted" });
+      } else {
+        return res
+          .status(404)
+          .json({ success: false, message: "user not found" });
+      }
+    })
+    .catch((err) => {
+      return res.status(400).json({ success: false, error: err });
+    });
 });
 
 module.exports = router;
