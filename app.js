@@ -13,6 +13,8 @@ const port = process.env.PORT || 3000;
 
 //for http requests
 app.use(cors());
+app.use(express.json());
+app.use(morgan("tiny"));
 
 const productRouter = require("./routers/products");
 const orderRouter = require("./routers/order");
@@ -20,8 +22,7 @@ const categoryRouter = require("./routers/category");
 const userRouter = require("./routers/user");
 
 // middleware
-app.use(express.json());
-app.use(morgan("tiny"));
+
 app.use(authJwt());
 
 // routers

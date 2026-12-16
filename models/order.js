@@ -34,16 +34,16 @@ const orderSchema = mongoose.Schema({
   },
   status: {
     type: String,
+    required:true,
     default: "Pending",
   },
   totalPrice: {
     type: Number,
-    required: true,
   },
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
-    required: true,
+    
   },
   dateOrdered: {
     type: Date,
